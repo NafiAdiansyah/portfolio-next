@@ -5,7 +5,7 @@
         "resume": "Resume",
         "projects": "Projects",
         "contact": "Contact",
-        "hireMe": "Hire me"
+        "hireMe": "Contact"
     },
     "home": {
         "role": "Fullstack Developer & QC Engineer",
@@ -381,5 +381,19 @@
                 "text": "Code Commits"
             }
         ]
+    },
+    "githubCalendar": {
+        "title": "GitHub Activity",
+        "subtitle": "Contribution calendar & coding consistency",
+        "lastYear": "Last Year",
+        "contributionsLabel": "contributions",
+        "less": "Less",
+        "more": "More",
+        "loading": "Loading GitHub calendar...",
+        "error": "Failed to load GitHub contributions.",
+        "retry": "Retry",
+        "hoverHint": "Hover or tap any cell to view daily contribution details",
+        "noContributions": "No contributions",
+        "onDate": "on"
     }
 }

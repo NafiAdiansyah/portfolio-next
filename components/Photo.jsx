@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-export const Photo = () => {
+export const Photo = ({ imageSrc = "/assets/Profile.png" }) => {
   return (
     <div className="w-full h-full relative">
       <motion.div
@@ -12,14 +12,16 @@ export const Photo = () => {
           opacity: 1,
           transition: { duration: 0.4, delay: 2, ease: "easeInOut" }
         }}>
-        {/* Metallic circular frame behind photo */}
+        {/* Liquid glass circular lens halo behind photo */}
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
             w-[270px] h-[270px] xl:w-[462px] xl:h-[462px] rounded-full"
           style={{
-            background: 'linear-gradient(145deg, var(--sku-raised-from), var(--sku-panel-to))',
-            boxShadow: '0 6px 24px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.12), inset 0 -2px 0 rgba(0,0,0,0.3)',
-            border: '2px solid var(--border-color)',
+            background: 'linear-gradient(135deg, var(--glass-surface-from), var(--glass-bg-to))',
+            backdropFilter: 'blur(24px) saturate(185%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(185%)',
+            boxShadow: '0 16px 40px var(--glass-shadow), 0 0 50px rgba(75,112,245,0.16), inset 0 1.5px 0 var(--glass-specular-top), inset 1px 0 0 var(--glass-specular-side)',
+            border: '1px solid var(--glass-border)',
           }}
         />
         {/* Image */}
@@ -30,7 +32,7 @@ export const Photo = () => {
             transition: { duration: 0.4, delay: 2.4, ease: "easeInOut" }
           }}
           className="w-[260px] h-[260px] xl:w-[450px] xl:h-[450px] dark:mix-blend-lighten absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <Image src="/assets/Profile.png" priority quality={100} fill alt="" className="object-contain" />
+          <Image src={imageSrc || "/assets/Profile.png"} priority quality={100} fill alt="Profile" unoptimized={Boolean(imageSrc && imageSrc.startsWith('http'))} className="object-contain" />
         </motion.div>
         {/* Animated circle */}
         <motion.svg

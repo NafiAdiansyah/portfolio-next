@@ -5,7 +5,7 @@
         "resume": "Resume",
         "projects": "Proyek",
         "contact": "Kontak",
-        "hireMe": "Rekrut saya"
+        "hireMe": "Contact"
     },
     "home": {
         "role": "Fullstack Developer & QC Engineer",
@@ -381,5 +381,19 @@
                 "text": "Code Commits"
             }
         ]
+    },
+    "githubCalendar": {
+        "title": "Aktivitas GitHub",
+        "subtitle": "Kalender kontribusi & konsistensi coding",
+        "lastYear": "1 Tahun Terakhir",
+        "contributionsLabel": "kontribusi",
+        "less": "Sedikit",
+        "more": "Banyak",
+        "loading": "Memuat kalender GitHub...",
+        "error": "Gagal memuat data kontribusi GitHub.",
+        "retry": "Coba lagi",
+        "hoverHint": "Arahkan kursor atau sentuh kotak untuk melihat detail kontribusi",
+        "noContributions": "Tidak ada kontribusi",
+        "onDate": "pada"
     }
 }

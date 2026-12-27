@@ -10,24 +10,31 @@ import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeSwitcher from "./ThemeSwitcher";
+import { scrollToSection } from "@/lib/useActiveSection";
 
 const Header = () => {
   const params = useParams();
   const t = useTranslations('nav');
   const locale = params.locale || 'id';
 
+  const handleAnchorClick = (e, section) => {
+    if (scrollToSection(section)) {
+      e.preventDefault();
+    }
+  };
+
   return (
-    <header className="sku-header py-8 xl:py-12 text-primary-text sticky top-0 z-50 backdrop-blur-sm">
+    <header className="sku-header py-8 xl:py-12 text-primary-text sticky top-0 z-50">
       <div className="container mx-auto flex justify-between items-center">
         {/* Logo */}
-        <Link href={`/${locale}`}>
+        <Link href={`/${locale}#home`} onClick={(e) => handleAnchorClick(e, 'home')}>
           <h1 className="text-4xl font-semibold sku-emboss">Nafi'<span className="text-accent">.</span></h1>
         </Link>
 
         {/* Navigation */}
         <div className="hidden xl:flex items-center gap-8">
           <Nav />
-          <Link href={`/${locale}/contact`}>
+          <Link href={`/${locale}#contact`} onClick={(e) => handleAnchorClick(e, 'contact')}>
             <Button>{t('hireMe')}</Button>
           </Link>
           <LanguageSwitcher />

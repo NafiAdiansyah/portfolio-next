@@ -21,10 +21,24 @@ const LanguageSwitcher = () => {
     };
 
     return (
-        <div className="flex items-center bg-[#27272c] p-1 rounded-full relative w-[100px] h-[40px] border border-white/10 overflow-hidden shadow-inner">
+        <div
+            className="flex items-center p-1 rounded-full relative w-[100px] h-[40px] overflow-hidden"
+            style={{
+                background: 'linear-gradient(135deg, var(--glass-bg-from), var(--glass-bg-to))',
+                backdropFilter: 'blur(16px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+                boxShadow: '0 6px 20px var(--glass-shadow), inset 0 1.5px 0 var(--glass-specular-top), inset 0 -1px 0 var(--glass-specular-bottom)',
+                border: '1px solid var(--glass-border)'
+            }}
+        >
             {/* Animated Background */}
             <motion.div
-                className="absolute bg-accent rounded-full h-[32px] w-[46px] shadow-sm"
+                className="absolute rounded-full h-[32px] w-[46px]"
+                style={{
+                    background: 'linear-gradient(135deg, rgba(108,140,255,0.95) 0%, rgba(75,112,245,0.9) 100%)',
+                    boxShadow: '0 4px 14px rgba(75,112,245,0.48), inset 0 1.5px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(0,0,0,0.16)',
+                    border: '1px solid rgba(255,255,255,0.35)',
+                }}
                 initial={false}
                 animate={{
                     x: currentLocale === "en" ? 0 : 46,
@@ -36,7 +50,7 @@ const LanguageSwitcher = () => {
                 <button
                     key={lang.code}
                     onClick={() => handleLanguageChange(lang.code)}
-                    className={`relative z-10 flex-1 h-full flex items-center justify-center text-sm font-bold transition-colors duration-300 ${currentLocale === lang.code ? "text-white" : "text-white/60 hover:text-white"
+                    className={`relative z-10 flex-1 h-full flex items-center justify-center text-sm font-bold transition-colors duration-300 ${currentLocale === lang.code ? "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]" : "text-primary-text/55 hover:text-primary-text/85"
                         }`}
                 >
                     {lang.name}

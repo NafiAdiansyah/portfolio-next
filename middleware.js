@@ -16,5 +16,5 @@ export const config = {
   // Match all pathnames except for:
   // - API routes
   // - Static files (_next/static, favicon.ico, etc.)
-  matcher: ['/', '/(id|en)/:path*', '/((?!api|_next|_vercel|.*\\..*).*)']
+  matcher: ['/', '/(id|en)/:path*', '/((?!api|admin|_next|_vercel|.*\\..*).*)']
 };

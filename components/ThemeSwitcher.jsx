@@ -28,17 +28,20 @@ const ThemeSwitcher = () => {
         <div
             className="flex items-center p-1 rounded-full relative w-[100px] h-[40px] overflow-hidden"
             style={{
-                background: 'linear-gradient(145deg, var(--sku-panel-to), var(--sku-panel-from))',
-                boxShadow: 'inset 0 2px 5px rgba(0,0,0,0.55), inset 0 -1px 2px rgba(255,255,255,0.08), 0 1px 0 rgba(255,255,255,0.07)',
-                border: '1px solid var(--border-color)'
+                background: 'linear-gradient(135deg, var(--glass-bg-from), var(--glass-bg-to))',
+                backdropFilter: 'blur(16px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+                boxShadow: '0 6px 20px var(--glass-shadow), inset 0 1.5px 0 var(--glass-specular-top), inset 0 -1px 0 var(--glass-specular-bottom)',
+                border: '1px solid var(--glass-border)'
             }}
         >
             {/* Animated sliding indicator */}
             <motion.div
                 className="absolute rounded-full h-[32px] w-[46px]"
                 style={{
-                    background: 'linear-gradient(to bottom, #6080ff 0%, #3a56e0 100%)',
-                    boxShadow: '0 2px 6px rgba(75,112,245,0.5), inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -1px 0 rgba(0,0,0,0.25)',
+                    background: 'linear-gradient(135deg, rgba(108,140,255,0.95) 0%, rgba(75,112,245,0.9) 100%)',
+                    boxShadow: '0 4px 14px rgba(75,112,245,0.48), inset 0 1.5px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(0,0,0,0.16)',
+                    border: '1px solid rgba(255,255,255,0.35)',
                 }}
                 initial={false}
                 animate={{
